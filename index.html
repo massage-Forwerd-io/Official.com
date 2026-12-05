@@ -4,108 +4,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMS Forwarder - Update Manager</title>
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="SMS Forwarder - Smart SMS forwarding through Email, Telegram, API, Phone and Webhook.">
+<title>SMS Forwarder | Official</title>
+
 <style>
-*{box-sizing:border-box}
+:root{
+  --bg:#080d19;
+  --panel:#111b2e;
+  --panel2:#17243a;
+  --blue:#438cff;
+  --text:#f5f7ff;
+  --muted:#a6b4ca;
+  --border:#293a55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-  margin:0;background:#090d18;color:#fff;
-  font-family:Arial,sans-serif;padding:20px;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
 }
-.container{max-width:650px;margin:35px auto}
-.header{margin-bottom:25px}
-.header h1{font-size:27px;margin-bottom:8px}
-.header p{color:#9ba8bd}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+.container{width:90%;max-width:1180px;margin:auto}
+
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(8,13,25,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(15px);
+}
+.nav{
+  display:flex;justify-content:space-between;
+  align-items:center;min-height:72px;
+}
+.logo{font-size:21px;font-weight:800;color:#71aaff}
+.nav-links{display:flex;gap:22px}
+.nav-links a{font-size:14px;color:#c6d1e2}
+.nav-links a:hover{color:var(--blue)}
+.menu{
+  display:none;background:none;border:0;
+  color:white;font-size:27px;
+}
+
+.hero{
+  padding:115px 0 105px;text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 0%,#1a3b70 0%,transparent 65%),
+  linear-gradient(180deg,#0c1426,#080d19);
+}
+.tag{
+  display:inline-block;padding:7px 16px;
+  border:1px solid #315c99;border-radius:30px;
+  color:#91bdff;font-size:12px;
+  letter-spacing:1px;margin-bottom:25px;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,70px);
+  line-height:1.12;letter-spacing:-2px;
+}
+.hero h1 span{color:#69a5ff}
+.hero p{
+  max-width:700px;margin:23px auto;
+  color:var(--muted);font-size:17px;
+}
+.btn{
+  display:inline-block;background:var(--blue);
+  padding:13px 23px;border-radius:9px;
+  color:white;font-weight:bold;margin:7px;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-3px);opacity:.9}
+.btn-outline{
+  background:transparent;border:1px solid #526b91;
+}
+section{padding:82px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:clamp(27px,4vw,38px)}
+.section-title p{color:var(--muted);margin-top:9px}
+
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
 .card{
-  background:#121a2b;border:1px solid #26334a;
-  padding:22px;border-radius:16px;margin-bottom:18px;
+  background:linear-gradient(145deg,#14213a,#0e1728);
+  border:1px solid var(--border);
+  border-radius:16px;padding:25px;
+  transition:.25s;
 }
-label{display:block;margin:15px 0 8px;color:#cbd5e1}
-input,textarea,select{
-  width:100%;padding:13px;border-radius:9px;
-  border:1px solid #34435d;background:#0b1220;
-  color:white;font-size:15px;outline:none;
+.card:hover{
+  transform:translateY(-5px);
+  border-color:#5489d3;
 }
-textarea{min-height:100px;resize:vertical}
-button{
-  width:100%;padding:14px;border:0;border-radius:9px;
-  background:#3978ff;color:white;font-size:16px;
-  font-weight:bold;margin-top:20px;cursor:pointer;
+.icon{font-size:32px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted)}
+
+.feature-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;
 }
-button:hover{background:#2563eb}
-.note{font-size:12px;color:#94a3b8;margin-top:12px}
-.status{margin-top:15px;color:#7ee7a5;overflow-wrap:anywhere}
+.feature{
+  background:var(--panel);border:1px solid var(--border);
+  padding:19px;border-radius:12px;
+}
+.feature strong{color:#7eb1ff}
+
+.steps{max-width:800px;margin:auto}
+.step{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:22px;margin-bottom:14px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+}
+.number{
+  min-width:42px;height:42px;border-radius:50%;
+  background:#203c67;color:#8ebaff;
+  display:grid;place-items:center;font-weight:bold;
+}
+.step p{color:var(--muted);font-size:14px}
+
+.plan{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:25px;text-align:center;
+}
+.plan h3{font-size:22px;margin-bottom:12px}
+.plan p{color:var(--muted);font-size:14px}
+.plan .price{font-size:27px;color:#81b5ff;margin:15px}
+
+.download-box{
+  text-align:center;padding:55px 20px;
+  background:radial-gradient(circle at top,#1c4278,#111b2e 75%);
+  border:1px solid #355b91;border-radius:20px;
+}
+.download-box h2{font-size:32px}
+.download-box p{color:#c1cde0;margin:15px auto;max-width:600px}
+
+.faq{max-width:850px;margin:auto}
+details{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:11px;padding:18px 20px;margin:12px 0;
+}
+summary{cursor:pointer;font-weight:bold}
+details p{color:var(--muted);margin-top:12px}
+
+footer{
+  background:#0c1425;border-top:1px solid var(--border);
+  padding:40px 0;text-align:center;color:var(--muted);
+}
+footer a{color:#83b5ff}
+footer .footer-links{margin:15px 0}
+footer .footer-links a{margin:0 10px}
+
+.reveal{
+  opacity:0;transform:translateY(20px);
+  transition:.7s;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .menu{display:block}
+ .nav-links{
+   display:none;position:absolute;top:72px;left:0;
+   width:100%;background:#101a2c;
+   padding:22px;flex-direction:column;
+ }
+ .nav-links.show{display:flex}
+}
+@media(max-width:560px){
+ .grid,.feature-list{grid-template-columns:1fr}
+ .hero{padding:85px 0}
+ section{padding:60px 0}
+ .step{gap:12px}
+}
 </style>
 </head>
+
 <body>
-<div class="container">
-  <div class="header">
-    <h1>SMS Forwarder</h1>
-    <p>Admin Panel / App Update Manager</p>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">SMS Forwarder</a>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#features">Features</a>
+   <a href="#methods">Forwarding</a>
+   <a href="#how">How It Works</a>
+   <a href="#plans">Plans</a>
+   <a href="#download">Download</a>
+   <a href="#faq">FAQ</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="container">
+  <span class="tag">SMART SMS FORWARDING PLATFORM</span>
+  <h1>One App.<br><span>Multiple Possibilities.</span></h1>
+  <p>
+   Manage your incoming SMS forwarding with multiple
+   destinations including Email, Telegram, API, Phone
+   and Webhook from one Android application.
+  </p>
+  <a class="btn" href="#download">Download Application ↓</a>
+  <a class="btn btn-outline" href="#features">Explore Features</a>
+ </div>
+</section>
+
+<section id="features">
+ <div class="container">
+  <div class="section-title">
+   <h2>Application Features</h2>
+   <p>Smart tools for flexible SMS management.</p>
   </div>
-
-  <div class="card">
-    <h2>Publish New Update</h2>
-
-    <label>Version Name</label>
-    <input id="version" placeholder="Example: 2.1.0">
-
-    <label>Version Code</label>
-    <input id="versionCode" type="number" placeholder="Example: 21">
-
-    <label>Minimum Supported Version Code</label>
-    <input id="minimumVersion" type="number" placeholder="Example: 20">
-
-    <label>APK Direct Download URL</label>
-    <input id="apkUrl" type="url" placeholder="https://example.com/app.apk">
-
-    <label>Update Type</label>
-    <select id="updateType">
-      <option value="optional">Optional Update</option>
-      <option value="force">Mandatory Update</option>
-    </select>
-
-    <label>What's New / Changelog</label>
-    <textarea id="changelog" placeholder="Enter new features and bug fixes..."></textarea>
-
-    <button onclick="publishUpdate()">Publish Update</button>
-    <div id="status" class="status"></div>
-    <p class="note">
-      Demo interface only. Firebase connection is required to publish
-      updates and notify users.
-    </p>
+  <div class="grid">
+   <div class="card reveal">
+    <div class="icon">✉️</div>
+    <h3>Email Forwarding</h3>
+    <p>Forward incoming SMS messages to your configured email destination.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">✈️</div>
+    <h3>Telegram Integration</h3>
+    <p>Connect your Telegram bot and receive configured SMS notifications.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🔗</div>
+    <h3>API Forwarding</h3>
+    <p>Integrate compatible services using your configured API endpoint.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">📱</div>
+    <h3>Phone Forwarding</h3>
+    <p>Use supported phone-based forwarding configurations.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🪝</div>
+    <h3>Webhook Support</h3>
+    <p>Send supported SMS events to your configured webhook URL.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🔐</div>
+    <h3>Protected Settings</h3>
+    <p>Keep your account credentials and forwarding configuration secure.</p>
+   </div>
   </div>
-</div>
+ </div>
+</section>
+
+<section id="methods">
+ <div class="container">
+  <div class="section-title">
+   <h2>Supported Forwarding Methods</h2>
+   <p>Choose the destination you want to configure.</p>
+  </div>
+  <div class="feature-list">
+   <div class="feature"><strong>Email:</strong> Deliver SMS messages to your email.</div>
+   <div class="feature"><strong>Telegram:</strong> Send messages through a configured bot.</div>
+   <div class="feature"><strong>API:</strong> Connect compatible external services.</div>
+   <div class="feature"><strong>Phone:</strong> Configure supported phone destinations.</div>
+   <div class="feature"><strong>Webhook:</strong> Send event data to your own endpoint.</div>
+   <div class="feature"><strong>Subscription:</strong> Manage access to available app plans.</div>
+  </div>
+ </div>
+</section>
+
+<section id="how">
+ <div class="container">
+  <div class="section-title">
+   <h2>How It Works</h2>
+   <p>Start using the application in simple steps.</p>
+  </div>
+  <div class="steps">
+   <div class="step">
+    <div class="number">01</div>
+    <div><h3>Install Application</h3>
+    <p>Download and install the SMS Forwarder Android APK.</p></div>
+   </div>
+   <div class="step">
+    <div class="number">02</div>
+    <div><h3>Configure Destination</h3>
+    <p>Choose Email, Telegram, API, Phone or Webhook.</p></div>
+   </div>
+   <div class="step">
+    <div class="number">03</div>
+    <div><h3>Grant Permissions</h3>
+    <p>Allow only the Android permissions needed for the selected features.</p></div>
+   </div>
+   <div class="step">
+    <div class="number">04</div>
+    <div><h3>Enable Forwarding</h3>
+    <p>Save your configuration and test your forwarding setup.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="plans">
+ <div class="container">
+  <div class="section-title">
+   <h2>Subscription Information</h2>
+   <p>Manage your available subscription options inside the application.</p>
+  </div>
+  <div class="grid">
+   <div class="plan">
+    <h3>Basic</h3>
+    <div class="price">Basic Plan</div>
+    <p>For individual users. Check the app for current pricing and device limits.</p>
+   </div>
+   <div class="plan">
+    <h3>Pro</h3>
+    <div class="price">Pro Plan</div>
+    <p>For users who need additional device access and features.</p>
+   </div>
+   <div class="plan">
+    <h3>Business</h3>
+    <div class="price">Business Plan</div>
+    <p>Check the application for current availability and subscription details.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-title">
+   <h2>Security & Privacy</h2>
+   <p>Protect your account and forwarding configuration.</p>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <h3>Account Security</h3>
+    <p>Use a strong password and keep your login details private.</p>
+   </div>
+   <div class="card">
+    <h3>Credential Protection</h3>
+    <p>Never share Telegram bot tokens or API keys with other people.</p>
+   </div>
+   <div class="card">
+    <h3>Permission Awareness</h3>
+    <p>Review the permissions requested by the application.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="download">
+ <div class="container">
+  <div class="download-box">
+   <h2>Get SMS Forwarder</h2>
+   <p>
+    Download the Android application and configure
+    your preferred SMS forwarding method.
+   </p>
+   <a class="btn" href="https://github.com/massage-Forwerd-io/Official.com/releases/download/SMSforwerder/Massage.apk">
+    ⬇ Download APK
+   </a>
+   <p style="font-size:12px">
+    APK download is hosted on the configured GitHub URL.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="container">
+  <div class="section-title">
+   <h2>Frequently Asked Questions</h2>
+   <p>Find answers to common questions.</p>
+  </div>
+  <div class="faq">
+   <details>
+    <summary>What is SMS Forwarder?</summary>
+    <p>An Android application designed to forward incoming SMS through supported destinations.</p>
+   </details>
+   <details>
+    <summary>Which forwarding methods are available?</summary>
+    <p>Email, Telegram, API, Phone and Webhook are the methods described on this website. Actual availability depends on your installed app version.</p>
+   </details>
+   <details>
+    <summary>How do I install the APK?</summary>
+    <p>Download the APK, open it on your Android device and follow the Android installation instructions.</p>
+   </details>
+   <details>
+    <summary>How do I update the application?</summary>
+    <p>Download a newer compatible signed APK. Its signing certificate must match your installed application.</p>
+   </details>
+   <details>
+    <summary>Is internet required?</summary>
+    <p>Internet access is needed for network-based forwarding methods such as Email, Telegram, API and Webhook.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <h2 style="color:#78adff">SMS Forwarder</h2>
+  <p>Smart SMS Management & Forwarding</p>
+  <div class="footer-links">
+   <a href="#home">Home</a>
+   <a href="#features">Features</a>
+   <a href="#download">Download</a>
+   <a href="#faq">FAQ</a>
+  </div>
+  <p>© <span id="year"></span> SMS Forwarder. All rights reserved.</p>
+ </div>
+</footer>
 
 <script>
-function publishUpdate(){
-  const data={
-    version:document.getElementById("version").value.trim(),
-    versionCode:Number(document.getElementById("versionCode").value),
-    minimumVersionCode:Number(document.getElementById("minimumVersion").value),
-    apkUrl:document.getElementById("apkUrl").value.trim(),
-    updateType:document.getElementById("updateType").value,
-    changelog:document.getElementById("changelog").value.trim()
-  };
-
-  if(!data.version || !data.versionCode ||
-     !data.apkUrl || !data.minimumVersionCode){
-    alert("Please fill all required fields.");
-    return;
-  }
-
-  try{
-    const url=new URL(data.apkUrl);
-    if(url.protocol!=="https:") throw new Error();
-  }catch(e){
-    alert("Please enter a valid HTTPS APK URL.");
-    return;
-  }
-
-  document.getElementById("status").textContent=
-    "Form validated. Firebase publishing is not connected yet.";
-
-  console.log("Update configuration:",data);
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
 }
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+ observer.observe(element);
+});
 </script>
+
 </body>
 </html>
