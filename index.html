@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMS Forwarder - Update Manager</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090d18;color:#fff;
+  font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:35px auto}
+.header{margin-bottom:25px}
+.header h1{font-size:27px;margin-bottom:8px}
+.header p{color:#9ba8bd}
+.card{
+  background:#121a2b;border:1px solid #26334a;
+  padding:22px;border-radius:16px;margin-bottom:18px;
+}
+label{display:block;margin:15px 0 8px;color:#cbd5e1}
+input,textarea,select{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid #34435d;background:#0b1220;
+  color:white;font-size:15px;outline:none;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+  width:100%;padding:14px;border:0;border-radius:9px;
+  background:#3978ff;color:white;font-size:16px;
+  font-weight:bold;margin-top:20px;cursor:pointer;
+}
+button:hover{background:#2563eb}
+.note{font-size:12px;color:#94a3b8;margin-top:12px}
+.status{margin-top:15px;color:#7ee7a5;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>SMS Forwarder</h1>
+    <p>Admin Panel / App Update Manager</p>
+  </div>
+
+  <div class="card">
+    <h2>Publish New Update</h2>
+
+    <label>Version Name</label>
+    <input id="version" placeholder="Example: 2.1.0">
+
+    <label>Version Code</label>
+    <input id="versionCode" type="number" placeholder="Example: 21">
+
+    <label>Minimum Supported Version Code</label>
+    <input id="minimumVersion" type="number" placeholder="Example: 20">
+
+    <label>APK Direct Download URL</label>
+    <input id="apkUrl" type="url" placeholder="https://example.com/app.apk">
+
+    <label>Update Type</label>
+    <select id="updateType">
+      <option value="optional">Optional Update</option>
+      <option value="force">Mandatory Update</option>
+    </select>
+
+    <label>What's New / Changelog</label>
+    <textarea id="changelog" placeholder="Enter new features and bug fixes..."></textarea>
+
+    <button onclick="publishUpdate()">Publish Update</button>
+    <div id="status" class="status"></div>
+    <p class="note">
+      Demo interface only. Firebase connection is required to publish
+      updates and notify users.
+    </p>
+  </div>
+</div>
+
+<script>
+function publishUpdate(){
+  const data={
+    version:document.getElementById("version").value.trim(),
+    versionCode:Number(document.getElementById("versionCode").value),
+    minimumVersionCode:Number(document.getElementById("minimumVersion").value),
+    apkUrl:document.getElementById("apkUrl").value.trim(),
+    updateType:document.getElementById("updateType").value,
+    changelog:document.getElementById("changelog").value.trim()
+  };
+
+  if(!data.version || !data.versionCode ||
+     !data.apkUrl || !data.minimumVersionCode){
+    alert("Please fill all required fields.");
+    return;
+  }
+
+  try{
+    const url=new URL(data.apkUrl);
+    if(url.protocol!=="https:") throw new Error();
+  }catch(e){
+    alert("Please enter a valid HTTPS APK URL.");
+    return;
+  }
+
+  document.getElementById("status").textContent=
+    "Form validated. Firebase publishing is not connected yet.";
+
+  console.log("Update configuration:",data);
+}
+</script>
+</body>
+</html>
